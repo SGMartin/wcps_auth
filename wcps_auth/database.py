@@ -14,6 +14,7 @@ async def create_pool():
         user=settings().database_user,
         password=settings().database_password,
         db=settings().database_name,
+        autocommit=True,
         loop=asyncio.get_event_loop(),
     )
     return pool
@@ -89,5 +90,4 @@ async def update_displayname(username, new_displayname):
             # Update the displayname securely using a parameterized query
             query = "UPDATE users SET displayname=%s WHERE username=%s"
             await cur.execute(query, (new_displayname, username))
-            await connection.commit()
             return True
